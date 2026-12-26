@@ -1150,7 +1150,7 @@ workflows:
           assert entry_ids == ["xnu", "install", "reset", "shutdown"], f"bad entries: {entry_ids}"
           install = next(e for e in doc["entry"] if e["id"] == "install")
           assert install["title"] == "Initialize macOS Data and boot", f"bad install title: {install['title']}"
-          assert install["confirm_args"] == ["data-reset=1"], f"bad install confirm_args: {install['confirm_args']}"
+          assert install["confirm_args"] == ["data-reset=1 aks-data-identity=2"], f"bad install confirm_args: {install['confirm_args']}"
           xnu_args = doc["entry"][0]["args"].split()
           for req in ("log=1", "data-persist=2"):
               assert req in xnu_args, f"missing required arg {req!r}"
