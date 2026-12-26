@@ -9,7 +9,7 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
-        EXPECTED_UNIXNU_HEAD: "24d4779e28a6536f18d42bdcb1ea5ce8f5a09009"
+        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
         EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
         EXPECTED_IPSW_SIZE: "27206093542"
         EXPECTED_IPSW_SHA256: "1f372fa17c2a6c7e10fd135213b928028e9fbe73d54b949deb6c04bea57c93fa"
@@ -371,7 +371,7 @@ workflows:
           git -C device checkout 57c106525f340cb869d4f6f98501bc7a1fcbc054
           git -C device submodule update --init --recursive
           git clone --recurse-submodules https://github.com/UniXNU/UniXNU.git UniXNU
-          git -C UniXNU checkout 24d4779e28a6536f18d42bdcb1ea5ce8f5a09009
+          git -C UniXNU checkout ccd2dc1b4e25d518e007812f39ce375164c8cebe
           git -C UniXNU submodule update --init --recursive
           git clone --recurse-submodules https://github.com/UniXNU/NativeMetal.git NativeMetal
           git clone https://github.com/UniXNU/uefi-sheng.git uefi-sheng
@@ -446,7 +446,7 @@ workflows:
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
         EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "24d4779e28a6536f18d42bdcb1ea5ce8f5a09009"
+        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
         EXPECTED_FD_SHA256: "7d2032c670ee70acaf1c770dc45ce8f5a7ef938e70601b8341bfe6eba3e7368"
     scripts:
@@ -599,7 +599,7 @@ workflows:
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
         EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "24d4779e28a6536f18d42bdcb1ea5ce8f5a09009"
+        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
         EXPECTED_NATIVEMETAL_HEAD: "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911"
         EXPECTED_SHENGUFS_HEAD: "d9cdb02ce0f9a601224612cbbc791dc71c101801"
@@ -893,7 +893,7 @@ workflows:
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
         EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "24d4779e28a6536f18d42bdcb1ea5ce8f5a09009"
+        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
         EXPECTED_NATIVEMETAL_HEAD: "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911"
         EXPECTED_SHENGUFS_HEAD: "d9cdb02ce0f9a601224612cbbc791dc71c101801"
