@@ -9,8 +9,8 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
-        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
-        EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
+        EXPECTED_UNIXNU_HEAD: "4a9aab78c1f42c1819ad8e994da7743e4ad1e14a"
+        EXPECTED_DEVICE_HEAD: "82b9ecf61bb4509fd69581cc8e160cc4a2e81272"
         EXPECTED_IPSW_SIZE: "27206093542"
         EXPECTED_IPSW_SHA256: "1f372fa17c2a6c7e10fd135213b928028e9fbe73d54b949deb6c04bea57c93fa"
     scripts:
@@ -80,7 +80,7 @@ workflows:
           git -C "$WORK_DIR/UniXNU" checkout "$EXPECTED_UNIXNU_HEAD"
 
           git clone https://github.com/UniXNU/UniXNU-sheng.git "$WORK_DIR/UniXNU-sheng"
-          git -C "$WORK_DIR/UniXNU-sheng" checkout v1.0.0
+          git -C "$WORK_DIR/UniXNU-sheng" checkout "$EXPECTED_DEVICE_HEAD"
 
           ACTUAL_UNIXNU_HEAD=$(git -C "$WORK_DIR/UniXNU" rev-parse HEAD)
           ACTUAL_DEVICE_HEAD=$(git -C "$WORK_DIR/UniXNU-sheng" rev-parse HEAD)
@@ -368,17 +368,17 @@ workflows:
           date -u '+%Y-%m-%dT%H:%M:%SZ'; df -h; sw_vers; uname -m; xcodebuild -version
           WORK="$HOME/unixnu-pkg"; mkdir -p "$WORK"; cd "$WORK"
           git clone --recurse-submodules https://github.com/UniXNU/UniXNU-sheng.git device
-          git -C device checkout 57c106525f340cb869d4f6f98501bc7a1fcbc054
+          git -C device checkout 82b9ecf61bb4509fd69581cc8e160cc4a2e81272
           git -C device submodule update --init --recursive
           git clone --recurse-submodules https://github.com/UniXNU/UniXNU.git UniXNU
-          git -C UniXNU checkout ccd2dc1b4e25d518e007812f39ce375164c8cebe
+          git -C UniXNU checkout 4a9aab78c1f42c1819ad8e994da7743e4ad1e14a
           git -C UniXNU submodule update --init --recursive
           git clone --recurse-submodules https://github.com/UniXNU/NativeMetal.git NativeMetal
           git clone https://github.com/UniXNU/uefi-sheng.git uefi-sheng
           git -C uefi-sheng checkout f8cd5789f33614fabee0901fbb512b050efbaa58
           for r in device UniXNU NativeMetal uefi-sheng; do echo "$r HEAD: $(git -C $r rev-parse HEAD)"; done
           NM=$(git -C NativeMetal rev-parse HEAD)
-          if [ "$NM" != "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911" ]; then echo "NativeMetal HEAD changed: $NM" >&2; exit 1; fi
+          if [ "$NM" != "13fdbead63070f54d7f0a95dfbbac80874fc1c81" ]; then echo "NativeMetal HEAD changed: $NM" >&2; exit 1; fi
       - name: 2. Tools
         script: |
           set -euo pipefail
@@ -445,8 +445,8 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
-        EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
+        EXPECTED_DEVICE_HEAD: "82b9ecf61bb4509fd69581cc8e160cc4a2e81272"
+        EXPECTED_UNIXNU_HEAD: "4a9aab78c1f42c1819ad8e994da7743e4ad1e14a"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
         EXPECTED_FD_SHA256: "7d2032c670ee70acaf1c770dc45ce8f5a7ef938e70601b8341bfe6eba3e7368"
     scripts:
@@ -598,10 +598,10 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
-        EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
+        EXPECTED_DEVICE_HEAD: "82b9ecf61bb4509fd69581cc8e160cc4a2e81272"
+        EXPECTED_UNIXNU_HEAD: "4a9aab78c1f42c1819ad8e994da7743e4ad1e14a"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
-        EXPECTED_NATIVEMETAL_HEAD: "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911"
+        EXPECTED_NATIVEMETAL_HEAD: "13fdbead63070f54d7f0a95dfbbac80874fc1c81"
         EXPECTED_SHENGUFS_HEAD: "d9cdb02ce0f9a601224612cbbc791dc71c101801"
         EXPECTED_RAMBLOCK_HEAD: "847e7207056bd9d2b93543b43cc272fdf6ebf57d"
         EXPECTED_PATCH_DEVICE_SHA: "c91c2a86ebe98bbdb4cad34492c460de3e62911ab69148e707a264edbe88160a"
@@ -892,10 +892,10 @@ workflows:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
         HOMEBREW_NO_ENV_HINTS: "1"
-        EXPECTED_DEVICE_HEAD: "57c106525f340cb869d4f6f98501bc7a1fcbc054"
-        EXPECTED_UNIXNU_HEAD: "ccd2dc1b4e25d518e007812f39ce375164c8cebe"
+        EXPECTED_DEVICE_HEAD: "82b9ecf61bb4509fd69581cc8e160cc4a2e81272"
+        EXPECTED_UNIXNU_HEAD: "4a9aab78c1f42c1819ad8e994da7743e4ad1e14a"
         EXPECTED_UEFI_HEAD: "f8cd5789f33614fabee0901fbb512b050efbaa58"
-        EXPECTED_NATIVEMETAL_HEAD: "7b8620cbd28a257d87d67d1ce3298dd4ad7f8911"
+        EXPECTED_NATIVEMETAL_HEAD: "13fdbead63070f54d7f0a95dfbbac80874fc1c81"
         EXPECTED_SHENGUFS_HEAD: "d9cdb02ce0f9a601224612cbbc791dc71c101801"
         EXPECTED_RAMBLOCK_HEAD: "847e7207056bd9d2b93543b43cc272fdf6ebf57d"
         EXPECTED_PATCH_DEVICE_SHA: "59b6ae3b797f56eaf4b2aabb818ac8f31153ed70a26dd60120c015ce53573558"
@@ -1045,7 +1045,7 @@ workflows:
           import hashlib, pathlib, sys
           work = pathlib.Path(sys.argv[1])
           expected = {
-              "device/board.toml": "0be1b740298f6d4ff0a589c1ff082559d65a78ede52ca5a20d9cd4d6b03df7c9",
+              "device/board.toml": "b92c2a6c224d2d317f0102f3e58a1eba0dc880ca1b0616e79fb37ac30a9ddf7c",
               "device/package/SourceStorage.cpp": "481aa4d51fbbb34f8b98c0c03669e9c955e9731caf8edd56d2a56768b648741b",
               "device/drivers/ShengUfs/NativeUfs.cpp": "76881f8e039775789f118038af9bb481f6f3312847ab2067477c87fa17d38b71",
               "device/drivers/ShengUfs/RootCommands.h": "a9fce4a99ed41d3aac43de1d391ef82d33708df4a205fc7165ecc129f01f8eac",
@@ -1097,7 +1097,7 @@ workflows:
 
           # 1. Re-verify all 7 patched working-copy files stayed intact after build.
           expected_files = {
-              "device/board.toml": "0be1b740298f6d4ff0a589c1ff082559d65a78ede52ca5a20d9cd4d6b03df7c9",
+              "device/board.toml": "b92c2a6c224d2d317f0102f3e58a1eba0dc880ca1b0616e79fb37ac30a9ddf7c",
               "device/package/SourceStorage.cpp": "481aa4d51fbbb34f8b98c0c03669e9c955e9731caf8edd56d2a56768b648741b",
               "device/drivers/ShengUfs/NativeUfs.cpp": "76881f8e039775789f118038af9bb481f6f3312847ab2067477c87fa17d38b71",
               "device/drivers/ShengUfs/RootCommands.h": "a9fce4a99ed41d3aac43de1d391ef82d33708df4a205fc7165ecc129f01f8eac",
